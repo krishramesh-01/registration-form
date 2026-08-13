@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Registration Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f2f2f2;
+}
+
+.container{
+    width:600px;
+    margin:30px auto;
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+    color:darkblue;
+}
+
+table{
+    width:100%;
+}
+
+td{
+    padding:10px;
+    vertical-align:top;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:8px;
+    border:1px solid #999;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+textarea{
+    resize:none;
+}
+
+.gender input{
+    width:auto;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    display:block;
+    margin-top:4px;
+}
+</style>
+
+<script>
+function validateForm(){
+
+    // Clear all previous errors
+    var errors = document.getElementsByClassName("error");
+    for(var i=0;i<errors.length;i++){
+        errors[i].innerHTML="";
+    }
+
+    var valid=true;
+
+    var name=document.getElementById("name").value.trim();
+    var email=document.getElementById("email").value.trim();
+    var mobile=document.getElementById("mobile").value.trim();
+    var dob=document.getElementById("dob").value;
+    var qualification=document.getElementById("qualification").value;
+    var address=document.getElementById("address").value.trim();
+    var resume=document.getElementById("resume").value;
+
+    var gender=document.getElementsByName("gender");
+    var genderSelected=false;
+
+    for(var i=0;i<gender.length;i++){
+        if(gender[i].checked){
+            genderSelected=true;
+            break;
+        }
+    }
+
+    var namePattern=/^[A-Za-z ]+$/;
+    var emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    var mobilePattern=/^[0-9]{10}$/;
+
+    // Name
+    if(name==""){
+        document.getElementById("nameError").innerHTML="Full Name is required";
+        valid=false;
+    }
+    else if(!namePattern.test(name)){
+        document.getElementById("nameError").innerHTML="Name should contain only alphabets";
+        valid=false;
+    }
+
+    // Email
+    if(email==""){
+        document.getElementById("emailError").innerHTML="Email is required";
+        valid=false;
+    }
+    else if(!emailPattern.test(email)){
+        document.getElementById("emailError").innerHTML="Enter a valid Email Address";
+        valid=false;
+    }
+
+    // Mobile
+    if(mobile==""){
+        document.getElementById("mobileError").innerHTML="Mobile Number is required";
+        valid=false;
+    }
+    else if(!mobilePattern.test(mobile)){
+        document.getElementById("mobileError").innerHTML="Mobile Number must contain exactly 10 digits";
+        valid=false;
+    }
+
+    // Gender
+    if(!genderSelected){
+        document.getElementById("genderError").innerHTML="Please select Gender";
+        valid=false;
+    }
+
+    // DOB
+    if(dob==""){
+        document.getElementById("dobError").innerHTML="Please select Date of Birth";
+        valid=false;
+    }
+
+    // Qualification
+    if(qualification==""){
+        document.getElementById("qualificationError").innerHTML="Please select Qualification";
+        valid=false;
+    }
+
+     // Address
+    if(address==""){
+        document.getElementById("addressError").innerHTML="Address cannot be empty";
+        valid=false;
+    }
+
+    // Resume
+    if(resume==""){
+        document.getElementById("resumeError").innerHTML="Please upload your Resume";
+        valid=false;
+    }
+    else if(!resume.match(/\.(pdf|doc|docx)$/i)){
+        document.getElementById("resumeError").innerHTML="Only PDF, DOC and DOCX files are allowed";
+        valid=false;
+    }
+
+    if(valid){
+        alert("Registration Successful");
+    }
+
+    return valid;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Job Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+<table>
+
+<tr>
+<td>Full Name </td>
+<td>
+<input type="text" id="name" placeholder="Enter Full Name">
+<span class="error" id="nameError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Email </td>
+<td>
+<input type="email" id="email" placeholder="Enter Email">
+<span class="error" id="emailError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Mobile Number </td>
+<td>
+<input type="text" id="mobile" placeholder="Enter Mobile Number">
+<span class="error" id="mobileError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Gender </td>
+<td class="gender">
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender"> Female
+<input type="radio" name="gender"> Other
+<br>
+<span class="error" id="genderError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Date of Birth </td>
+<td>
+<input type="date" id="dob">
+<span class="error" id="dobError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Qualification </td>
+<td>
+<select id="qualification">
+<option value="">Select Qualification</option>
+<option>B.E/B.Tech</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>MCA</option>
+<option>M.Tech</option>
+<option>MBA</option>
+<option>Others</option>
+</select>
+<span class="error" id="qualificationError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Experience</td>
+<td>
+<select>
+<option>Fresher</option>
+<option>1-2 Years</option>
+<option>3-5 Years</option>
+<option>5+ Years</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Skills</td>
+<td>
+<input type="text" placeholder="Example: Java, Python, HTML, CSS">
+</td>
+</tr>
+
+<tr>
+<td>Address </td>
+<td>
+<textarea id="address" rows="4"></textarea>
+<span class="error" id="addressError"></span>
+</td>
+</tr>
+
+<tr>
+<td>Upload Resume </td>
+<td>
+<input type="file" id="resume">
+<span class="error" id="resumeError"></span>
+</td>
+</tr>
+
+<tr>
+<td colspan="2">
+<button type="submit">Register</button>
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</div>
+
+</body>
+</html>
